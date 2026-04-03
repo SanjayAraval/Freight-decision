@@ -1,0 +1,37 @@
+{
+  "name": "freightiq",
+  "version": "1.0.0",
+  "description": "Smart Freight Comparison Platform - AI-powered logistics cost calculator with multi-carrier comparison",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "freight",
+    "logistics",
+    "shipping",
+    "comparison",
+    "cargo",
+    "transportation",
+    "hackathon",
+    "ai",
+    "gemini",
+    "pricing",
+    "carriers"
+  ],
+  "author": "Hackathon Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/FreightIQ.git"
+  },
+  "homepage": "https://github.com/yourusername/FreightIQ#readme",
+  "bugs": {
+    "url": "https://github.com/yourusername/FreightIQ/issues"
+  },
+  "dependencies": {}
+}

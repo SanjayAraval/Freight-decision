@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreightIQ - Smart Freight Comparison</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">📦</span>
+                <h1>FreightIQ</h1>
+            </div>
+            <div class="header-controls">
+                <button class="language-toggle" id="languageToggle">
+                    <span class="lang-text">English</span>
+                    <span class="lang-flag">🇬🇧</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Landing Section -->
+        <section id="landingSection" class="landing-section">
+            <div class="landing-content">
+                <h2 id="mainTitle" class="main-title">Smart Freight Comparison</h2>
+                <p id="mainSubtitle" class="main-subtitle">Find the best shipping option for your cargo</p>
+
+                <form class="search-form" id="searchForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label id="originLabel" for="origin">Origin City</label>
+                            <input
+                                type="text"
+                                id="origin"
+                                placeholder="e.g., Mumbai"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label id="destinationLabel" for="destination">Destination City</label>
+                            <input
+                                type="text"
+                                id="destination"
+                                placeholder="e.g., New York"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label id="weightLabel" for="weight">Weight (kg)</label>
+                            <input
+                                type="number"
+                                id="weight"
+                                placeholder="e.g., 100"
+                                min="0.1"
+                                step="0.1"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label id="priorityLabel" for="priority">Priority</label>
+                            <select id="priority" required>
+                                <option value="" disabled selected>-- Select --</option>
+                                <option value="cost" id="priorityCost">💰 Cheapest</option>
+                                <option value="speed" id="prioritySpeed">⚡ Fastest</option>
+                                <option value="balanced" id="priorityBalanced">⚖️ Balanced</option>
+                                <option value="eco" id="priorityEco">🌱 Eco-Friendly</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="compareBtn">
+                        <span id="compareBtnText">Compare Options</span>
+                    </button>
+                </form>
+
+                <!-- Frequent Bookings Section -->
+                <div class="frequent-bookings">
+                    <h3 id="frequentTitle">⭐ Frequent Routes</h3>
+                    <div class="booking-buttons">
+                        <button class="booking-btn" data-origin="Mumbai" data-destination="America" data-weight="250">
+                            <span class="booking-route">Mumbai → America</span>
+                            <span class="booking-weight">250kg</span>
+                        </button>
+                        <button class="booking-btn" data-origin="Mumbai" data-destination="London" data-weight="200">
+                            <span class="booking-route">Mumbai → London</span>
+                            <span class="booking-weight">200kg</span>
+                        </button>
+                        <button class="booking-btn" data-origin="Delhi" data-destination="USA" data-weight="150">
+                            <span class="booking-route">Delhi → USA</span>
+                            <span class="booking-weight">150kg</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">✈️</span>
+                        <p id="featureAir">Air Freight</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🚢</span>
+                        <p id="featureSea">Sea Freight</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="resultsSection" class="results-section" style="display: none;">
+            <div class="results-header">
+                <button class="btn btn-secondary" id="backBtn">
+                    <span id="backBtnText">← Back</span>
+                </button>
+                <h2 id="resultsTitle">Shipping Options</h2>
+            </div>
+
+            <!-- Summary Cards -->
+            <div class="summary-section">
+                <h3 id="summaryTitle">Top Recommendations</h3>
+                <div class="summary-grid" id="summaryGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Sorting & View Toggle -->
+            <div class="controls-bar">
+                <div class="sort-controls">
+                    <label id="sortLabel" for="sortBy">Sort by:</label>
+                    <select id="sortBy">
+                        <option value="score" id="sortScore">Best Match</option>
+                        <option value="price" id="sortPrice">Price</option>
+                        <option value="time" id="sortTime">Transit Time</option>
+                        <option value="reliability" id="sortReliability">Reliability</option>
+                        <option value="co2" id="sortCO2">CO₂ Emissions</option>
+                    </select>
+                </div>
+
+                <div class="view-toggle">
+                    <button class="view-btn active" id="cardViewBtn" data-view="cards" title="Card View">
+                        ≡ Cards
+                    </button>
+                    <button class="view-btn" id="tableViewBtn" data-view="table" title="Table View">
+                        ▦ Table
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Container -->
+            <div id="resultsContainer" class="results-container">
+                <!-- Card View (default) -->
+                <div id="cardView" class="card-view results-grid">
+                    <!-- Populated by JS -->
+                </div>
+
+                <!-- Table View -->
+                <div id="tableView" class="table-view" style="display: none;">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th id="thMode">Mode</th>
+                                <th id="thCarrier">Carrier</th>
+                                <th id="thPrice">Price</th>
+                                <th id="thTime">Transit Time</th>
+                                <th id="thReliability">Reliability</th>
+                                <th id="thCO2">CO₂</th>
+                                <th id="thScore">Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p id="loadingText">Comparing options...</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p id="footerText">© 2026 FreightIQ. Smart Freight Comparison Platform.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
